@@ -443,31 +443,23 @@ document.addEventListener('DOMContentLoaded', () => {
         oscillator.connect(gainNode);
         gainNode.connect(context.destination);
         
+        function playOscillator(startFreq, endFreq) {
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(startFreq, context.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(endFreq, context.currentTime + 0.1);
+            gainNode.gain.setValueAtTime(0.1, context.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.2);
+            oscillator.start();
+            oscillator.stop(context.currentTime + 0.2);
+        }
+
         // Configurar tipo de som
         if (type === 'open') {
-            oscillator.type = 'sine';
-            oscillator.frequency.setValueAtTime(600, context.currentTime);
-            oscillator.frequency.exponentialRampToValueAtTime(800, context.currentTime + 0.1);
-            gainNode.gain.setValueAtTime(0.1, context.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.2);
-            oscillator.start();
-            oscillator.stop(context.currentTime + 0.2);
+            playOscillator(600, 800);
         } else if (type === 'close') {
-            oscillator.type = 'sine';
-            oscillator.frequency.setValueAtTime(800, context.currentTime);
-            oscillator.frequency.exponentialRampToValueAtTime(600, context.currentTime + 0.1);
-            gainNode.gain.setValueAtTime(0.1, context.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.2);
-            oscillator.start();
-            oscillator.stop(context.currentTime + 0.2);
+            playOscillator(800, 600);
         } else if (type === 'coin') {
-            oscillator.type = 'sine';
-            oscillator.frequency.setValueAtTime(700, context.currentTime);
-            oscillator.frequency.exponentialRampToValueAtTime(1400, context.currentTime + 0.1);
-            gainNode.gain.setValueAtTime(0.1, context.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.2);
-            oscillator.start();
-            oscillator.stop(context.currentTime + 0.2);
+            playOscillator(700, 1400);
         }
     }
     
