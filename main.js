@@ -27,6 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const achievementProgress = document.getElementById('achievement-progress');
     const orientationMessage = document.getElementById('orientation-message');
     const gameContainer = document.getElementById('game-container');
+    const currencyContainer = document.getElementById('currency-display');
     
     // Botões do menu
     const playBtn = document.getElementById('play-btn');
@@ -352,8 +353,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Criar partículas de moedas para efeito visual
     function createCoinParticles() {
-        const container = document.getElementById('currency-display');
-        const containerRect = container.getBoundingClientRect();
+        const containerRect = currencyContainer.getBoundingClientRect();
         
         for (let i = 0; i < 5; i++) {
             const particle = document.createElement('div');
