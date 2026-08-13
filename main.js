@@ -807,13 +807,39 @@ class SnakeGame {
     generateFood() {
         let position;
         
-        // Make sure food doesn't spawn on snake
-        do {
+        // Optimize food generation by using a flat array to track empty cells
+        const boardArea = this.boardSize.width * this.boardSize.height;
+        const occupied = new Uint8Array(boardArea);
+
+        // Mark snake segments as occupied
+        for (let i = 0; i < this.snake.length; i++) {
+            const segment = this.snake[i];
+            if (segment.x >= 0 && segment.x < this.boardSize.width &&
+                segment.y >= 0 && segment.y < this.boardSize.height) {
+                occupied[segment.y * this.boardSize.width + segment.x] = 1;
+            }
+        }
+
+        // Collect all empty cells
+        const emptyCells = [];
+        for (let i = 0; i < boardArea; i++) {
+            if (occupied[i] === 0) {
+                emptyCells.push(i);
+            }
+        }
+
+        // Pick a random empty cell
+        if (emptyCells.length > 0) {
+            const randomIndex = Math.floor(Math.random() * emptyCells.length);
+            const index = emptyCells[randomIndex];
             position = {
-                x: Math.floor(Math.random() * this.boardSize.width),
-                y: Math.floor(Math.random() * this.boardSize.height)
+                x: index % this.boardSize.width,
+                y: Math.floor(index / this.boardSize.width)
             };
-        } while (this.snake.some(segment => segment.x === position.x && segment.y === position.y));
+        } else {
+            // Fallback if board is fully occupied (edge case)
+            position = { x: 0, y: 0 };
+        }
         
         this.food = position;
         
