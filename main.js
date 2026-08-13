@@ -158,13 +158,6 @@ document.addEventListener('DOMContentLoaded', () => {
         
         updateModalListeners();
         
-        // Permitir toque para entrar em tela cheia em dispositivos móveis
-        gameContainer.addEventListener('click', () => {
-            if (window.innerHeight < window.innerWidth && !isFullscreen) {
-                //requestFullscreen();
-            }
-        });
-        
         // Add a button to trigger fullscreen
         const enterFullscreenButton = document.createElement('button');
         enterFullscreenButton.id = 'fullscreen-btn';
