@@ -310,14 +310,6 @@ document.addEventListener('DOMContentLoaded', () => {
         achievementProgress.style.width = `${progressPercentage}%`;
     }
     
-    // Inicializar jogo (simulação por enquanto)
-    function handlePlay() {
-        playButtonAnimation();
-        setTimeout(() => {
-            alert('Jogo será implementado em etapa posterior!');
-        }, 500);
-    }
-    
     // Adicionando animação ao botão de jogar
     function playButtonAnimation() {
         playBtn.classList.add('play-animation');
