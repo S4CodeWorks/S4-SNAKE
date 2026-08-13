@@ -1,0 +1,3 @@
+## 2024-08-13 - Focus Styles on Custom Elements
+**Learning:** Custom UI components like the toggle switch (which hides the actual `<input>` element) often lose default browser focus rings. The standard buttons also lacked visible focus states, making keyboard navigation difficult or impossible for accessibility users.
+**Action:** Always add `:focus-visible` pseudo-class for interactive elements. For custom components that visually hide the native input (like `<input>` + `<label>` toggles), apply the focus styles to the visible element (the label) using the adjacent sibling combinator (`input:focus-visible + label`).
