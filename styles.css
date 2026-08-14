@@ -904,3 +904,15 @@ body {
         gap: 8px;
     }
 }
+/* Accessibility focus states */
+.menu-btn:focus-visible,
+.close-btn:focus-visible,
+#fullscreen-btn:focus-visible {
+    outline: 3px solid #0f0;
+    outline-offset: 2px;
+}
+
+.toggle input:focus-visible + label {
+    outline: 3px solid #0f0;
+    outline-offset: 2px;
+}
