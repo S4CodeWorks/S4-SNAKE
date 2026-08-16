@@ -904,3 +904,18 @@ body {
         gap: 8px;
     }
 }
+/* Keyboard Accessibility - Focus States */
+:focus-visible {
+    outline: 3px solid #0f0;
+    outline-offset: 2px;
+}
+
+.menu-btn:focus-visible,
+.close-btn:focus-visible {
+    outline: 3px solid #0f0;
+    outline-offset: 4px;
+}
+
+.toggle input:focus-visible + label {
+    box-shadow: 0 0 0 2px #121820, 0 0 0 5px #0f0;
+}
