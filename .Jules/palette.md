@@ -1,0 +1,3 @@
+## 2024-08-17 - Custom Modal Accessibility
+**Learning:** Custom UI components in this repository, such as modals and interactive toggles, require manual accessibility management (e.g., ARIA attributes like `role="dialog"`, explicit `:focus-visible` styles, and keyboard navigation like Escape-to-close) because they are vanilla HTML/JS and don't rely on pre-built UI libraries.
+**Action:** When adding or modifying custom interactive elements (like dialogs or toggles) in this vanilla codebase, always manually implement standard accessibility features: add appropriate ARIA roles/labels and ensure full keyboard support (like Escape-to-close for modals).

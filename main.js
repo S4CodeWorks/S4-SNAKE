@@ -489,6 +489,18 @@ document.addEventListener('DOMContentLoaded', () => {
         closeAchievementsBtn.addEventListener('click', () => {
             closeModal(achievementsModal);
         });
+
+        // Adicionar suporte para fechar modais com a tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (settingsModal.classList.contains('active')) {
+                    closeModal(settingsModal);
+                    saveGameData();
+                } else if (achievementsModal.classList.contains('active')) {
+                    closeModal(achievementsModal);
+                }
+            }
+        });
     }
     
     // Simular coleta de fruta com efeitos melhorados
