@@ -565,6 +565,21 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'f') {
             collectFruit();
         }
+
+        // Acessibilidade: Fechar modal ao pressionar 'Escape'
+        if (e.key === 'Escape') {
+            const modals = [
+                document.getElementById('settings-modal'),
+                document.getElementById('achievements-modal'),
+                document.getElementById('game-over-modal')
+            ];
+
+            modals.forEach(modal => {
+                if (modal && modal.classList.contains('active')) {
+                    closeModal(modal);
+                }
+            });
+        }
     });
 });
 
