@@ -1,0 +1,3 @@
+## 2024-05-18 - Added keyboard accessibility and ARIA labels to Modals
+**Learning:** Custom modals (like the ones used in this vanilla JS app) require manual accessibility management. This includes setting `role="dialog"`, `aria-modal="true"`, mapping an `aria-labelledby` to the title ID, and explicitly providing a way for users to close the modal using the `Escape` key via keyboard navigation event listeners.
+**Action:** Remember to explicitly add keyboard event handlers for the `Escape` key and standard dialog ARIA attributes when implementing custom modals instead of native `<dialog>` elements.
