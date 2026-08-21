@@ -559,11 +559,19 @@ document.addEventListener('DOMContentLoaded', () => {
     // Inicializar o jogo
     init();
     
-    // Para simulação de desenvolvimento
+    // Para simulação de desenvolvimento e acessibilidade
     document.addEventListener('keydown', (e) => {
         // Simulação de ganhar pontos e moedas pressionando a tecla 'F'
         if (e.key === 'f') {
             collectFruit();
+        }
+
+        // Acessibilidade: fechar modais com a tecla Escape
+        if (e.key === 'Escape') {
+            const activeModal = document.querySelector('.modal.active');
+            if (activeModal) {
+                closeModal(activeModal);
+            }
         }
     });
 });

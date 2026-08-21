@@ -68,20 +68,20 @@
         </div>
         
         <!-- Modal para configurações -->
-        <div id="settings-modal" class="modal">
+        <div id="settings-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
             <div class="modal-content">
-                <h2>Configurações</h2>
+                <h2 id="settings-title">Configurações</h2>
                 <div class="settings-option">
                     <label for="sound-toggle">Som:</label>
                     <div class="toggle">
-                        <input type="checkbox" id="sound-toggle" checked>
+                        <input type="checkbox" id="sound-toggle" checked aria-label="Som">
                         <label for="sound-toggle"></label>
                     </div>
                 </div>
                 <div class="settings-option">
                     <label for="vibration-toggle">Vibração:</label>
                     <div class="toggle">
-                        <input type="checkbox" id="vibration-toggle" checked>
+                        <input type="checkbox" id="vibration-toggle" checked aria-label="Vibração">
                         <label for="vibration-toggle"></label>
                     </div>
                 </div>
@@ -90,9 +90,9 @@
         </div>
         
         <!-- Modal para conquistas -->
-        <div id="achievements-modal" class="modal">
+        <div id="achievements-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="achievements-title">
             <div class="modal-content">
-                <h2>Conquistas</h2>
+                <h2 id="achievements-title">Conquistas</h2>
                 <div class="achievement-item">
                     <div class="achievement-icon">
                         <svg viewBox="0 0 24 24" width="36" height="36">
@@ -119,9 +119,9 @@
         </div>
         
         <!-- Game Over Modal -->
-        <div id="game-over-modal" class="modal">
+        <div id="game-over-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
             <div class="modal-content">
-                <h2>Game Over</h2>
+                <h2 id="game-over-title">Game Over</h2>
                 <div class="score-container">
                     <p>Pontuação: <span id="final-score">0</span></p>
                     <p>Moedas ganhas: <span id="coins-earned">0</span></p>
