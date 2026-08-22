@@ -1,0 +1,3 @@
+## 2024-05-24 - Custom Modal Accessibility
+**Learning:** Custom, non-native modals (like the ones used in this Vanilla JS app) require manual ARIA wiring (role="dialog", aria-modal="true", aria-labelledby) and custom event listeners (like 'keydown' for 'Escape') to ensure they are fully accessible to screen readers and keyboard users.
+**Action:** When building or interacting with custom modals in this repository, always ensure ARIA attributes are set to clearly identify the modal structure, and implement a global escape-to-close behavior where appropriate, verifying any specific close logic (e.g., saving data or redirecting).
