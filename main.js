@@ -310,6 +310,27 @@ document.addEventListener('DOMContentLoaded', () => {
         achievementProgress.style.width = `${progressPercentage}%`;
     }
     
+    // Keyboard navigation (Escape to close modals)
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const activeModal = document.querySelector('.modal.active');
+            if (activeModal) {
+                if (activeModal.id === 'game-over-modal') {
+                    // Game over modal has specific behavior on close
+                    closeModal(activeModal);
+                    document.getElementById('game-area').style.display = 'none';
+                    document.getElementById('menu-container').style.display = 'flex';
+                    updateUI();
+                } else if (activeModal.id === 'settings-modal') {
+                    closeModal(activeModal);
+                    saveGameData();
+                } else {
+                    closeModal(activeModal);
+                }
+            }
+        }
+    });
+
     // Inicializar jogo (simulação por enquanto)
     function handlePlay() {
         playButtonAnimation();
