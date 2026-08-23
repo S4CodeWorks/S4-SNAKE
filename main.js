@@ -143,6 +143,16 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('resize', checkOrientation);
         window.addEventListener('orientationchange', checkOrientation);
         
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const activeModal = document.querySelector('.modal.active');
+                if (activeModal) {
+                    closeModal(activeModal);
+                }
+            }
+        });
+
         // Botões do menu
         playBtn.addEventListener('click', () => {
             document.getElementById('menu-container').style.display = 'none';
