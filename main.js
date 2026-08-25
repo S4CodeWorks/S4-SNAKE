@@ -489,6 +489,31 @@ document.addEventListener('DOMContentLoaded', () => {
         closeAchievementsBtn.addEventListener('click', () => {
             closeModal(achievementsModal);
         });
+
+        // Escape key to close modals
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const activeModal = document.querySelector('.modal.active');
+                if (activeModal && activeModal.id !== 'game-over-modal') {
+                    closeModal(activeModal);
+                    if (activeModal.id === 'settings-modal') {
+                        saveGameData();
+                    }
+                }
+            }
+        });
+
+        // Click outside to close modals
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal && modal.id !== 'game-over-modal') {
+                    closeModal(modal);
+                    if (modal.id === 'settings-modal') {
+                        saveGameData();
+                    }
+                }
+            });
+        });
     }
     
     // Simular coleta de fruta com efeitos melhorados
