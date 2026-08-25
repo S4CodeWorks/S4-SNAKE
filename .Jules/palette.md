@@ -1,0 +1,3 @@
+## 2025-01-08 - Accessible and robust custom modal implementation
+**Learning:** When implementing custom modals from scratch, adding standard dismissal methods (Escape key, backdrop click) is crucial for usability and accessibility. However, it's equally important to identify "forced choice" modals (like game-over screens) that *must not* be dismissed this way, to avoid breaking the intended user flow.
+**Action:** Always include keyboard and backdrop dismiss interactions on custom modals by default, but explicitly exempt critical system or forced-choice dialogs. Ensure `saveGameData` or equivalent state commits are called across all closing methods.
