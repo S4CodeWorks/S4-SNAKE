@@ -1,0 +1,3 @@
+## 2024-03-24 - Modal Accessibility and Navigation Pattern
+**Learning:** Custom modals require active accessibility management, specifically ensuring users can close them via the keyboard (Escape key) and screen readers announce them properly (using `role="dialog"`, `aria-modal="true"`, and `aria-labelledby`). Furthermore, some modals like a 'Game Over' screen must be excluded from this default Escape-to-close behavior to prevent bypassing critical user flows (e.g. choosing to play again or return to menu).
+**Action:** Always add proper ARIA attributes to custom modals. Implement global keydown listeners to handle Escape-to-close functionality, but ensure to add explicit checks to exclude modals that mandate explicit user actions.
