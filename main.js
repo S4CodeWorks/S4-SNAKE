@@ -489,6 +489,19 @@ document.addEventListener('DOMContentLoaded', () => {
         closeAchievementsBtn.addEventListener('click', () => {
             closeModal(achievementsModal);
         });
+
+        // Add Escape key listener to close modals
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const activeModal = document.querySelector('.modal.active');
+                if (activeModal && activeModal.id !== 'game-over-modal') {
+                    closeModal(activeModal);
+                    if (activeModal.id === 'settings-modal') {
+                        saveGameData();
+                    }
+                }
+            }
+        });
     }
     
     // Simular coleta de fruta com efeitos melhorados
